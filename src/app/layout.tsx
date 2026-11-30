@@ -3,25 +3,21 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
-  variable: "--font-playfair",
   subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Support Sexual Assault Services | Brainerd, MN Community Fundraiser",
   description:
-    "Community fundraising campaign supporting Sexual Assault Services (SASMN) in Brainerd, Minnesota. Help keep critical 24/7 crisis support, advocacy, and healing services available for survivors.",
-  openGraph: {
-    title: "Support Sexual Assault Services – Brainerd, MN",
-    description:
-      "Help raise $189,000 so Sexual Assault Services can continue providing free, confidential 24/7 support for survivors.",
-    type: "website",
-  },
+    "Community fundraising campaign supporting Sexual Assault Services (SASMN) in Brainerd, Minnesota. Help keep critical 24/7 crisis support available for survivors.",
 };
 
 export default function RootLayout({
@@ -31,7 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className={`${inter.className} min-h-screen antialiased bg-[#0f0a1f] text-white`}>
+        {children}
+      </body>
     </html>
   );
 }
