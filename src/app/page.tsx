@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 
-// Campaign goal
 const GOAL = 189000;
-const RAISED = 0; // Update this number as donations come in
+const RAISED = 0;
 
-// Simple inline icons (no external dependency)
 const IconHeart = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 );
@@ -59,7 +57,6 @@ export default function Home() {
       alert("Please enter a valid donation amount.");
       return;
     }
-    // PLACEHOLDER – replace with real Stripe Payment Link or Checkout
     alert(
       `Thank you for wanting to give $${amount}${isMonthly ? " monthly" : ""}.\n\n` +
         `Next step: Connect Stripe (see README).\n\n` +
@@ -77,291 +74,315 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-stone-50">
-      {/* Crisis Banner – always first */}
-      <div className="bg-teal-800 text-white text-center py-3 px-4 text-sm md:text-base">
-        <p className="font-medium">
-          If you or someone you know needs help right now:{" "}
-          <a href="tel:2188280494" className="underline font-bold hover:text-teal-100">
-            Call 218-828-0494
+      {/* Crisis Banner */}
+      <div className="bg-teal-900 text-white text-center py-3.5 px-4 text-sm md:text-base border-b border-teal-800">
+        <p className="font-medium tracking-wide">
+          Need help right now?{" "}
+          <a href="tel:2188280494" className="underline font-bold hover:text-teal-200 transition">
+            218-828-0494
           </a>{" "}
           or{" "}
-          <a href="tel:18884580494" className="underline font-bold hover:text-teal-100">
+          <a href="tel:18884580494" className="underline font-bold hover:text-teal-200 transition">
             888-458-0494
           </a>{" "}
-          (24/7, free & confidential)
+          <span className="opacity-90">· 24/7 free & confidential</span>
         </p>
       </div>
 
       {/* Header */}
-      <header className="bg-white border-b border-stone-200 sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <IconHeart className="w-6 h-6 text-teal-600" />
-            <span className="font-semibold text-stone-800">Support SASMN</span>
+      <header className="bg-white/90 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-full bg-teal-600 flex items-center justify-center">
+              <IconHeart className="w-5 h-5 text-white" />
+            </div>
+            <span className="font-semibold text-stone-800 tracking-tight">Support SASMN</span>
           </div>
           <a
             href="https://www.sasmn.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-teal-700 hover:text-teal-900 flex items-center gap-1"
+            className="text-sm text-teal-700 hover:text-teal-900 flex items-center gap-1.5 font-medium transition"
           >
-            Official website <IconExternal />
+            Official site <IconExternal className="w-3.5 h-3.5" />
           </a>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8 md:py-12">
-        <div className="grid md:grid-cols-5 gap-8 mb-16">
-          {/* Story column */}
-          <div className="md:col-span-3 space-y-6">
-            <div>
-              <p className="text-sm font-medium text-teal-700 mb-2 uppercase tracking-wide">
-                Community Fundraiser
-              </p>
-              <h1 className="text-3xl md:text-4xl font-bold text-stone-900 leading-tight">
-                Help keep Sexual Assault Services open for survivors in the Brainerd Lakes area
-              </h1>
-            </div>
+      <main>
+        {/* Hero Section */}
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-50 via-stone-50 to-amber-50/40" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-100/30 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4" />
 
-            <p className="text-lg text-stone-700 leading-relaxed">
-              Sexual Assault Services (SASMN) provides free, confidential 24/7 crisis support,
-              advocacy, and healing resources for people affected by sexual violence in Crow Wing
-              County and surrounding communities. They are one of only a handful of standalone
-              sexual assault crisis centers in Minnesota.
-            </p>
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              {/* Left content */}
+              <div className="lg:col-span-7 space-y-7">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-100/80 text-teal-800 text-xs font-semibold tracking-wide uppercase mb-5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
+                    Community Fundraiser
+                  </div>
+                  <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold text-stone-900 leading-[1.15] tracking-tight">
+                    Help keep critical support available for survivors in the Brainerd Lakes area
+                  </h1>
+                </div>
 
-            <p className="text-stone-700 leading-relaxed">
-              This year a critical funding shortfall of approximately{" "}
-              <strong>$189,000</strong> threatens their ability to maintain the level of services
-              survivors rely on. Without these dollars, response times, advocacy capacity, and
-              essential programs are at risk.
-            </p>
+                <p className="text-lg text-stone-600 leading-relaxed max-w-xl">
+                  Sexual Assault Services (SASMN) is one of only a handful of standalone crisis centers in Minnesota. They provide free, confidential 24/7 support for people affected by sexual violence.
+                </p>
 
-            <div className="bg-teal-50 border border-teal-100 rounded-xl p-5">
-              <h2 className="font-semibold text-teal-900 mb-3 flex items-center gap-2">
-                <IconShield className="w-5 h-5" />
-                What SASMN provides
-              </h2>
-              <ul className="space-y-2 text-stone-700">
-                <li className="flex gap-2">
-                  <IconCheck className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                  <span>24/7 crisis intervention and emotional support — no one has to face this alone</span>
-                </li>
-                <li className="flex gap-2">
-                  <IconCheck className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                  <span>Accompaniment for medical forensic exams (SANE) and through the justice system</span>
-                </li>
-                <li className="flex gap-2">
-                  <IconCheck className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                  <span>Trauma-informed counseling, support groups, and safety planning</span>
-                </li>
-                <li className="flex gap-2">
-                  <IconCheck className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                  <span>Prevention education and community training on consent and healthy relationships</span>
-                </li>
-              </ul>
-            </div>
+                <p className="text-stone-600 leading-relaxed max-w-xl">
+                  A funding shortfall of approximately <strong className="text-stone-800">$189,000</strong> now threatens the level of services survivors rely on. Your gift helps keep the doors open and the crisis line answered.
+                </p>
 
-            <p className="text-stone-600 text-sm">
-              Services are free and available to people of all genders, ages, and backgrounds.
-              You do not have to report to police to receive support.
-            </p>
-          </div>
+                {/* Quick impact points */}
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  {[
+                    { icon: IconPhone, title: "24/7 Crisis Line", desc: "Someone answers day or night" },
+                    { icon: IconHand, title: "Advocacy", desc: "Medical & justice system support" },
+                    { icon: IconUsers, title: "Healing", desc: "Counseling & support groups" },
+                    { icon: IconBook, title: "Prevention", desc: "Education for safer communities" },
+                  ].map((item) => (
+                    <div key={item.title} className="flex items-start gap-3 p-3 rounded-xl bg-white/60 border border-stone-200/60">
+                      <div className="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                        <item.icon className="w-4.5 h-4.5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-stone-800 text-sm">{item.title}</p>
+                        <p className="text-xs text-stone-500">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-          {/* Donation card */}
-          <div className="md:col-span-2">
-            <div className="bg-white rounded-2xl shadow-lg border border-stone-200 p-6 sticky top-24">
-              <div className="mb-5">
-                <div className="flex justify-between items-end mb-2">
-                  <div>
-                    <p className="text-3xl font-bold text-stone-900">
-                      ${RAISED.toLocaleString()}
-                    </p>
-                    <p className="text-sm text-stone-500">
-                      raised of ${GOAL.toLocaleString()} goal
+              {/* Donation Card */}
+              <div className="lg:col-span-5">
+                <div className="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-200/80 p-6 sm:p-7 sticky top-24">
+                  <div className="mb-6">
+                    <div className="flex items-end justify-between mb-3">
+                      <div>
+                        <p className="text-4xl font-bold text-stone-900 tracking-tight">
+                          ${RAISED.toLocaleString()}
+                        </p>
+                        <p className="text-sm text-stone-500 mt-0.5">
+                          raised of ${GOAL.toLocaleString()} goal
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-bold text-teal-600">{progress.toFixed(0)}%</p>
+                        <p className="text-xs text-stone-400">funded</p>
+                      </div>
+                    </div>
+
+                    <div className="h-3.5 bg-stone-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-teal-500 to-teal-600 rounded-full transition-all duration-1000 ease-out"
+                        style={{ width: `${Math.max(progress, 2)}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-stone-500 mt-2.5">
+                      ${remaining.toLocaleString()} still needed to close the gap
                     </p>
                   </div>
-                  <p className="text-sm font-medium text-teal-700">{progress.toFixed(0)}%</p>
-                </div>
-                <div className="h-3 bg-stone-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-teal-600 rounded-full transition-all duration-700"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-                <p className="text-xs text-stone-500 mt-2">
-                  ${remaining.toLocaleString()} still needed
-                </p>
-              </div>
 
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {amounts.map((amt) => (
+                  <div className="grid grid-cols-3 gap-2.5 mb-4">
+                    {amounts.map((amt) => (
+                      <button
+                        key={amt}
+                        onClick={() => {
+                          setSelectedAmount(amt);
+                          setCustomAmount("");
+                        }}
+                        className={`py-3 rounded-xl text-sm font-semibold transition-all ${
+                          selectedAmount === amt && !customAmount
+                            ? "bg-teal-600 text-white shadow-md shadow-teal-600/25"
+                            : "bg-stone-50 text-stone-700 hover:bg-stone-100 border border-stone-200"
+                        }`}
+                      >
+                        ${amt}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="mb-4">
+                    <label className="block text-xs font-medium text-stone-500 mb-1.5 uppercase tracking-wide">
+                      Custom amount
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-medium">$</span>
+                      <input
+                        type="number"
+                        min="1"
+                        placeholder="Other amount"
+                        value={customAmount}
+                        onChange={(e) => {
+                          setCustomAmount(e.target.value);
+                          setSelectedAmount(null);
+                        }}
+                        className="w-full pl-8 pr-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition text-stone-800"
+                      />
+                    </div>
+                  </div>
+
+                  <label className="flex items-center gap-2.5 mb-6 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      checked={isMonthly}
+                      onChange={(e) => setIsMonthly(e.target.checked)}
+                      className="w-4 h-4 text-teal-600 rounded border-stone-300 focus:ring-teal-500"
+                    />
+                    <span className="text-sm text-stone-600 group-hover:text-stone-800 transition">
+                      Make this a monthly gift
+                    </span>
+                  </label>
+
                   <button
-                    key={amt}
-                    onClick={() => {
-                      setSelectedAmount(amt);
-                      setCustomAmount("");
-                    }}
-                    className={`py-2.5 rounded-lg text-sm font-medium transition ${
-                      selectedAmount === amt && !customAmount
-                        ? "bg-teal-600 text-white"
-                        : "bg-stone-100 text-stone-700 hover:bg-stone-200"
-                    }`}
+                    onClick={handleDonate}
+                    className="w-full bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-semibold py-4 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-teal-600/20 hover:shadow-teal-600/30"
                   >
-                    ${amt}
+                    <IconHeart className="w-5 h-5" />
+                    Donate Now
                   </button>
-                ))}
-              </div>
 
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-stone-700 mb-1">
-                  Custom amount
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">$</span>
-                  <input
-                    type="number"
-                    min="1"
-                    placeholder="Other"
-                    value={customAmount}
-                    onChange={(e) => {
-                      setCustomAmount(e.target.value);
-                      setSelectedAmount(null);
-                    }}
-                    className="w-full pl-7 pr-3 py-2.5 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  />
+                  <p className="text-[11px] text-stone-400 text-center mt-3.5 leading-relaxed">
+                    Secure payment via Stripe. This is a community campaign supporting SASMN.
+                  </p>
+
+                  <div className="mt-5 pt-5 border-t border-stone-100">
+                    <button
+                      onClick={copyLink}
+                      className="w-full flex items-center justify-center gap-2 text-sm text-stone-500 hover:text-teal-700 transition font-medium"
+                    >
+                      {copied ? (
+                        <>
+                          <IconCheck className="w-4 h-4 text-teal-600" />
+                          Link copied!
+                        </>
+                      ) : (
+                        <>
+                          <IconShare className="w-4 h-4" />
+                          Share this campaign
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              <label className="flex items-center gap-2 mb-5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isMonthly}
-                  onChange={(e) => setIsMonthly(e.target.checked)}
-                  className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500"
-                />
-                <span className="text-sm text-stone-700">Make this a monthly gift</span>
-              </label>
-
-              <button
-                onClick={handleDonate}
-                className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2"
-              >
-                <IconHeart className="w-5 h-5" />
-                Donate Now
-              </button>
-
-              <p className="text-xs text-stone-500 text-center mt-3">
-                Secure payment via Stripe. This is a community campaign supporting SASMN.
-              </p>
-
-              <div className="mt-5 pt-5 border-t border-stone-100">
-                <button
-                  onClick={copyLink}
-                  className="w-full flex items-center justify-center gap-2 text-sm text-stone-600 hover:text-teal-700 transition"
-                >
-                  {copied ? (
-                    <>
-                      <IconCheck className="w-4 h-4 text-teal-600" />
-                      Link copied!
-                    </>
-                  ) : (
-                    <>
-                      <IconShare className="w-4 h-4" />
-                      Share this campaign
-                    </>
-                  )}
-                </button>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Impact cards */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold text-stone-900 mb-6 text-center">
-            Why this matters in our community
-          </h2>
+        {/* What your gift supports */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-stone-900 tracking-tight mb-3">
+              What your gift makes possible
+            </h2>
+            <p className="text-stone-500 max-w-lg mx-auto">
+              Every dollar helps keep free, confidential services available when people need them most.
+            </p>
+          </div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { icon: IconPhone, title: "24/7 Crisis Line", desc: "Someone answers when survivors need support most — day or night." },
-              { icon: IconHand, title: "Advocacy & Accompaniment", desc: "Trained advocates walk with survivors through medical exams and the justice system." },
-              { icon: IconUsers, title: "Healing Support", desc: "Counseling, support groups, and resources tailored to survivors and loved ones." },
-              { icon: IconBook, title: "Prevention Education", desc: "Teaching consent, healthy relationships, and how communities can prevent harm." },
+              {
+                icon: IconPhone,
+                title: "24/7 Crisis Line",
+                desc: "Trained advocates answer the phone day or night so no one has to face this alone.",
+              },
+              {
+                icon: IconHand,
+                title: "Advocacy & Accompaniment",
+                desc: "Someone walks with survivors through medical exams, reporting, and the justice system.",
+              },
+              {
+                icon: IconUsers,
+                title: "Healing Support",
+                desc: "Counseling, support groups, and safety planning tailored to each person’s needs.",
+              },
+              {
+                icon: IconBook,
+                title: "Prevention Education",
+                desc: "Teaching consent, healthy relationships, and how communities can prevent harm.",
+              },
             ].map((item) => (
-              <div key={item.title} className="bg-white rounded-xl border border-stone-200 p-5 text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 text-teal-700 mb-3">
+              <div
+                key={item.title}
+                className="bg-white rounded-2xl border border-stone-200/80 p-6 hover:shadow-lg hover:shadow-stone-200/50 hover:border-teal-100 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
                   <item.icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-semibold text-stone-900 mb-1">{item.title}</h3>
-                <p className="text-sm text-stone-600">{item.desc}</p>
+                <h3 className="font-semibold text-stone-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-stone-500 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Transparency */}
-        <section className="bg-white rounded-2xl border border-stone-200 p-6 md:p-8 mb-12">
-          <h2 className="text-xl font-bold text-stone-900 mb-3">About this campaign</h2>
-          <div className="space-y-3 text-stone-700">
-            <p>
-              This is an independent community fundraising effort created to support{" "}
-              <strong>Sexual Assault Services (SASMN)</strong>, a 501(c)(3) nonprofit based in
-              Brainerd, Minnesota (EIN 41-1643023).
-            </p>
-            <p>
-              The goal of <strong>$189,000</strong> reflects a significant funding shortfall that
-              puts continued operations and service levels at risk. Every dollar raised through this
-              campaign is intended to be given to SASMN to help sustain their vital work.
-            </p>
-            <p>
-              <strong>Important:</strong> This website is not operated by Sexual Assault Services.
-              For official information, services, or to donate directly, please visit{" "}
-              <a href="https://www.sasmn.org" className="text-teal-700 underline" target="_blank" rel="noopener noreferrer">
-                sasmn.org
-              </a>.
-            </p>
-            <p className="text-sm text-stone-500">
-              Tax deductibility depends on how funds are received. The cleanest path for donors is
-              to give through the organization’s official channels or a properly structured Stripe
-              Connected account under the nonprofit.
-            </p>
+        <section className="bg-white border-y border-stone-200">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+            <h2 className="text-2xl font-bold text-stone-900 mb-5 tracking-tight">About this campaign</h2>
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                This is an independent community fundraising effort created to support{" "}
+                <strong className="text-stone-800">Sexual Assault Services (SASMN)</strong>, a 501(c)(3) nonprofit based in Brainerd, Minnesota (EIN 41-1643023).
+              </p>
+              <p>
+                The goal of <strong className="text-stone-800">$189,000</strong> reflects a significant funding shortfall that puts continued operations and service levels at risk. Every dollar raised through this campaign is intended to be given to SASMN to help sustain their vital work.
+              </p>
+              <p>
+                <strong className="text-stone-800">Important:</strong> This website is not operated by Sexual Assault Services. For official information, services, or to donate directly, please visit{" "}
+                <a href="https://www.sasmn.org" className="text-teal-700 underline underline-offset-2 hover:text-teal-800" target="_blank" rel="noopener noreferrer">
+                  sasmn.org
+                </a>.
+              </p>
+              <p className="text-sm text-stone-400 pt-2">
+                Tax deductibility depends on how funds are received. The cleanest path for donors is to give through the organization’s official channels or a properly structured Stripe Connected account under the nonprofit.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Get Help CTA */}
-        <section className="bg-teal-900 text-white rounded-2xl p-6 md:p-8 text-center">
-          <h2 className="text-2xl font-bold mb-3">Need help right now?</h2>
-          <p className="mb-5 text-teal-100 max-w-xl mx-auto">
-            Sexual Assault Services offers free, confidential support 24 hours a day. You do not
-            have to report the assault to receive services.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="tel:2188280494"
-              className="inline-flex items-center justify-center gap-2 bg-white text-teal-900 font-semibold px-6 py-3 rounded-xl hover:bg-teal-50 transition"
-            >
-              <IconPhone className="w-5 h-5" />
-              218-828-0494
-            </a>
-            <a
-              href="tel:18884580494"
-              className="inline-flex items-center justify-center gap-2 bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl hover:bg-teal-600 transition"
-            >
-              <IconPhone className="w-5 h-5" />
-              888-458-0494 (Toll-free)
-            </a>
+        <section className="bg-teal-900 text-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 md:py-16 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 tracking-tight">Need help right now?</h2>
+            <p className="text-teal-100/90 mb-8 max-w-xl mx-auto leading-relaxed">
+              Sexual Assault Services offers free, confidential support 24 hours a day. You do not have to report the assault to receive services.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href="tel:2188280494"
+                className="inline-flex items-center justify-center gap-2.5 bg-white text-teal-900 font-semibold px-7 py-3.5 rounded-xl hover:bg-teal-50 transition shadow-lg"
+              >
+                <IconPhone className="w-5 h-5" />
+                218-828-0494
+              </a>
+              <a
+                href="tel:18884580494"
+                className="inline-flex items-center justify-center gap-2.5 bg-teal-800 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-teal-700 transition border border-teal-700"
+              >
+                <IconPhone className="w-5 h-5" />
+                888-458-0494
+              </a>
+            </div>
+            <p className="mt-6 text-sm text-teal-200/80">
+              606 NW 5th Street, Suite B · Brainerd, MN 56401 ·{" "}
+              <a href="mailto:info@sasmn.org" className="underline hover:text-white transition">info@sasmn.org</a>
+            </p>
           </div>
-          <p className="mt-4 text-sm text-teal-200">
-            606 NW 5th Street, Suite B · Brainerd, MN 56401 ·{" "}
-            <a href="mailto:info@sasmn.org" className="underline">info@sasmn.org</a>
-          </p>
         </section>
       </main>
 
-      <footer className="border-t border-stone-200 bg-white mt-12">
-        <div className="max-w-5xl mx-auto px-4 py-8 text-center text-sm text-stone-500">
-          <p className="mb-2">
+      <footer className="bg-stone-100 border-t border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-center text-sm text-stone-500">
+          <p className="mb-1.5">
             Community campaign in support of Sexual Assault Services (SASMN) · EIN 41-1643023
           </p>
           <p>
@@ -370,7 +391,7 @@ export default function Home() {
               sasmn.org
             </a>
           </p>
-          <p className="mt-4 text-xs">
+          <p className="mt-5 text-xs text-stone-400">
             Built with care for survivors and the people who support them.
           </p>
         </div>
