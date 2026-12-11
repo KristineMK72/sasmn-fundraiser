@@ -52,6 +52,21 @@ const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Br
 
 const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap.\n\nSASMN fills a specialized niche in our region: free, confidential 24/7 crisis intervention and Sexual Assault Nurse Examiner accompaniment for survivors of sexual assault and child sexual abuse. They serve Crow Wing County and surrounding communities and are one of the few dedicated programs of this kind in the Brainerd Lakes area.\n\nLosing capacity leaves a real gap for local emergency rooms, law enforcement, and survivors who need specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
 
+const SERVICE_COMMUNITIES = [
+  "Brainerd",
+  "Baxter",
+  "Nisswa",
+  "Pequot Lakes",
+  "Crosslake",
+  "Crosby",
+  "Deerwood",
+  "Breezy Point",
+  "Jenkins",
+  "Emily",
+  "Fifty Lakes",
+  "Ironton",
+];
+
 export default function Home() {
   const [copied, setCopied] = useState(false);
   const [factsCopied, setFactsCopied] = useState(false);
@@ -267,14 +282,38 @@ export default function Home() {
 
             <div style={{ borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(0,0,0,0.25)" }}>
               <iframe
-                title="SASMN service area – Crow Wing County and surrounding Brainerd Lakes communities"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-94.55%2C46.15%2C-93.75%2C46.65&layer=mapnik&marker=46.358%2C-94.201"
-                style={{ width: "100%", height: 320, border: 0, display: "block" }}
+                title="SASMN service area – Crow Wing County and Brainerd Lakes communities"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-94.70%2C46.20%2C-93.70%2C46.70&layer=mapnik&marker=46.358%2C-94.201"
+                style={{ width: "100%", height: 340, border: 0, display: "block" }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div style={{ padding: "12px 16px", fontSize: 13, color: "rgba(233, 213, 255, 0.6)", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                Primary service area: Crow Wing County and surrounding Brainerd Lakes communities (marker: Brainerd office)
+              <div style={{ padding: "14px 16px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                <p style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: "#e9d5ff" }}>
+                  Areas served (Crow Wing County & Brainerd Lakes)
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {SERVICE_COMMUNITIES.map((place) => (
+                    <span
+                      key={place}
+                      style={{
+                        display: "inline-block",
+                        padding: "5px 11px",
+                        borderRadius: 999,
+                        fontSize: 12,
+                        fontWeight: 500,
+                        background: "rgba(168, 85, 247, 0.18)",
+                        border: "1px solid rgba(168, 85, 247, 0.3)",
+                        color: "#e9d5ff",
+                      }}
+                    >
+                      {place}
+                    </span>
+                  ))}
+                </div>
+                <p style={{ margin: "12px 0 0", fontSize: 12, color: "rgba(233, 213, 255, 0.5)" }}>
+                  Marker: SASMN office · 606 NW 5th St, Suite B, Brainerd
+                </p>
               </div>
             </div>
 
