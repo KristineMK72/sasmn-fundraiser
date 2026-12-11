@@ -46,11 +46,11 @@ function CopyIcon() {
 }
 
 const SHARE_SOUNDBITE =
-  "Sexual Assault Services (SASMN) in Brainerd fills a specialized niche: free, confidential 24/7 crisis support and SANE forensic exam accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and surrounding communities. They are one of the few dedicated programs of this kind serving the Brainerd Lakes region. Help close the $189K funding gap so this lifeline stays open.";
+  "Sexual Assault Services (SASMN) in Brainerd is one of only five dedicated programs of its kind in Minnesota. They provide free, confidential 24/7 crisis support and SANE forensic exam accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and the Brainerd Lakes region. Help close the $189K funding gap so this rare lifeline stays open.";
 
-const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Brainerd faces a $189,000 funding shortfall. This organization fills a specialized niche that is hard to replace: free, confidential 24/7 crisis support and accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and the surrounding Brainerd Lakes area.\n\nThey are one of the few dedicated sexual assault programs serving this region of Minnesota. When capacity is lost, local emergency rooms, law enforcement, and survivors lose a critical, specialized resource.\n\nI urge our community—and county leaders—to help close this gap so Brainerd Lakes survivors continue to have free, confidential support.\n\n[Your Name]\n[City]`;
+const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Brainerd faces a $189,000 funding shortfall. This organization is one of only five dedicated programs of its kind in the entire state of Minnesota.\n\nThey provide free, confidential 24/7 crisis support and accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and the surrounding Brainerd Lakes area. When capacity is lost, local emergency rooms, law enforcement, and survivors lose a critical, specialized resource that is hard to replace.\n\nI urge our community—and county leaders—to help close this gap so Brainerd Lakes survivors continue to have free, confidential support.\n\n[Your Name]\n[City]`;
 
-const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap.\n\nSASMN fills a specialized niche in our region: free, confidential 24/7 crisis intervention and Sexual Assault Nurse Examiner accompaniment for survivors of sexual assault and child sexual abuse. They serve Crow Wing County and surrounding communities and are one of the few dedicated programs of this kind in the Brainerd Lakes area.\n\nLosing capacity leaves a real gap for local emergency rooms, law enforcement, and survivors who need specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
+const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap.\n\nSASMN is one of only five dedicated programs of its kind in Minnesota. They provide free, confidential 24/7 crisis intervention and Sexual Assault Nurse Examiner accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and surrounding communities.\n\nLosing capacity leaves a real gap for local emergency rooms, law enforcement, and survivors who need specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
 
 const SERVICE_COMMUNITIES = [
   "Brainerd",
@@ -136,11 +136,11 @@ export default function Home() {
             </h1>
 
             <p style={{ fontSize: 17, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.85)", margin: "0 0 14px", maxWidth: 620 }}>
-              Sexual Assault Services (SASMN) fills a specialized niche in our region: free, confidential 24/7 crisis support and forensic exam accompaniment for survivors of sexual assault and child sexual abuse.
+              Sexual Assault Services (SASMN) is <strong style={{ color: "white" }}>one of only five dedicated programs of its kind in Minnesota</strong>—providing free, confidential 24/7 crisis support and forensic exam accompaniment for survivors of sexual assault and child sexual abuse.
             </p>
 
             <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 28px", maxWidth: 620 }}>
-              They are one of the few dedicated programs of this kind serving Crow Wing County and the surrounding Brainerd Lakes communities. A $189,000 funding shortfall threatens the level of services survivors rely on.
+              They serve Crow Wing County and the surrounding Brainerd Lakes communities. A $189,000 funding shortfall threatens the level of services survivors rely on.
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 8 }}>
@@ -272,9 +272,9 @@ export default function Home() {
 
           {/* Niche + Service Area Map */}
           <div>
-            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>A specialized niche for our region</h2>
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>One of only five in Minnesota</h2>
             <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.75)", margin: "0 0 12px", maxWidth: 640, lineHeight: 1.6 }}>
-              SASMN provides free, confidential 24/7 crisis intervention, advocacy, and Sexual Assault Nurse Examiner (SANE) accompaniment for survivors of sexual assault and child sexual abuse. They serve Crow Wing County and surrounding communities in the Brainerd Lakes area—and are one of the few dedicated programs of this kind in this part of Minnesota.
+              SASMN is <strong style={{ color: "white" }}>one of only five dedicated programs of its kind in the state</strong>. They provide free, confidential 24/7 crisis intervention, advocacy, and Sexual Assault Nurse Examiner (SANE) accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and the Brainerd Lakes area.
             </p>
             <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640, lineHeight: 1.6 }}>
               When capacity is reduced, local emergency rooms, law enforcement, and survivors lose a hard-to-replace specialized resource.
