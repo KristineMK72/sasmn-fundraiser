@@ -37,11 +37,39 @@ function CheckIcon() {
   );
 }
 
+function CopyIcon() {
+  return (
+    <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+    </svg>
+  );
+}
+
+const SHARE_SOUNDBITE =
+  "Sexual Assault Services (SASMN) and Relationship Safety Alliance do different jobs. RSA focuses on domestic abuse & shelter. SASMN is the only local agency staffing 24/7 SANE forensic exam accompaniment and crisis response for sexual assault survivors—including children. Losing SAS leaves a real hole in our safety net. Help close the $189K gap.";
+
+const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Brainerd faces a $189,000 funding shortfall after state reviewers assumed our area already had duplicate services. That assumption was wrong.\n\nRelationship Safety Alliance (formerly the Women's Center) focuses on domestic violence and shelter. Sexual Assault Services is the only local agency that staffs 24/7 Sexual Assault Nurse Examiner accompaniment and crisis response for survivors of rape and child sexual abuse—including people assaulted by acquaintances or strangers.\n\nThese are two different jobs. When SAS loses capacity, local ERs and law enforcement lose critical advocate backup. Survivors lose a confidential 24/7 lifeline.\n\nI urge our community—and county leaders—to help close this gap so Brainerd Lakes survivors continue to have free, confidential support.\n\n[Your Name]\n[City]`;
+
+const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap after state reviewers incorrectly treated their work as duplicative of domestic violence services.\n\nSASMN is the only local agency providing 24/7 Sexual Assault Nurse Examiner accompaniment and specialized crisis response for sexual assault survivors, including children. Relationship Safety Alliance focuses on intimate partner violence and shelter—important but distinct work.\n\nLosing SAS capacity leaves a gap for local emergency rooms, law enforcement, and survivors who need confidential, specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
+
 export default function Home() {
   const [copied, setCopied] = useState(false);
+  const [factsCopied, setFactsCopied] = useState(false);
+  const [letterCopied, setLetterCopied] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [showLetter, setShowLetter] = useState(false);
+  const [showEmail, setShowEmail] = useState(false);
 
   const progress = Math.min((RAISED / GOAL) * 100, 100);
   const remaining = Math.max(GOAL - RAISED, 0);
+
+  const copyText = (text: string, setter: (v: boolean) => void) => {
+    if (typeof navigator !== "undefined") {
+      navigator.clipboard.writeText(text);
+      setter(true);
+      setTimeout(() => setter(false), 2200);
+    }
+  };
 
   const copyLink = () => {
     if (typeof window !== "undefined") {
@@ -81,42 +109,66 @@ export default function Home() {
       </header>
 
       <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 16px 64px" }}>
-        <div style={{ display: "grid", gap: 40 }}>
-          {/* Story */}
+        <div style={{ display: "grid", gap: 48 }}>
+          {/* Hero */}
           <div>
             <div style={{ display: "inline-block", padding: "6px 12px", borderRadius: 999, background: "rgba(168, 85, 247, 0.15)", border: "1px solid rgba(168, 85, 247, 0.25)", fontSize: 11, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "#c4b5fd", marginBottom: 20 }}>
-              Community Fundraiser
+              Community Fundraiser · Brainerd Lakes
             </div>
 
-            <h1 style={{ fontSize: "clamp(28px, 6vw, 40px)", fontWeight: 700, lineHeight: 1.15, margin: "0 0 20px", letterSpacing: "-0.02em" }}>
-              Help keep critical support available for survivors in the Brainerd Lakes area
+            <h1 style={{ fontSize: "clamp(28px, 6vw, 42px)", fontWeight: 700, lineHeight: 1.15, margin: "0 0 16px", letterSpacing: "-0.02em" }}>
+              Close the $189,000 Gap for Brainerd Lakes Sexual Assault Survivors
             </h1>
 
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.8)", margin: "0 0 16px", maxWidth: 560 }}>
-              Sexual Assault Services (SASMN) provides free, confidential 24/7 crisis support, advocacy, and healing resources for people affected by sexual violence in Crow Wing County and surrounding communities.
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.85)", margin: "0 0 14px", maxWidth: 620 }}>
+              State reviewers cut nearly half of Sexual Assault Services' budget because they assumed our area already had duplicate services. They got it wrong.
             </p>
 
-            <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 28px", maxWidth: 560 }}>
-              A funding shortfall of approximately <strong style={{ color: "white" }}>$189,000</strong> threatens the level of services survivors rely on. Your gift helps keep the doors open and the crisis line answered.
+            <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 28px", maxWidth: 620 }}>
+              Domestic violence shelters and 24/7 rape crisis advocates do two completely different jobs—and losing one leaves a dangerous hole in our safety net.
             </p>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              {[
-                { title: "24/7 Crisis Line", desc: "Someone answers day or night" },
-                { title: "Advocacy", desc: "Medical & justice system support" },
-                { title: "Healing Support", desc: "Counseling & support groups" },
-                { title: "Prevention", desc: "Education for safer communities" },
-              ].map((item) => (
-                <div key={item.title} style={{ padding: "14px 16px", borderRadius: 16, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                  <p style={{ margin: "0 0 4px", fontWeight: 600, fontSize: 14 }}>{item.title}</p>
-                  <p style={{ margin: 0, fontSize: 12, color: "rgba(233, 213, 255, 0.55)" }}>{item.desc}</p>
-                </div>
-              ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 8 }}>
+              <a
+                href="#donate"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background: "linear-gradient(135deg, #a855f7, #7c3aed)",
+                  color: "white",
+                  fontWeight: 600,
+                  padding: "14px 24px",
+                  borderRadius: 12,
+                  textDecoration: "none",
+                  fontSize: 15,
+                }}
+              >
+                <HeartIcon /> Donate Now
+              </a>
+              <a
+                href="#sustain"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "white",
+                  fontWeight: 600,
+                  padding: "14px 24px",
+                  borderRadius: 12,
+                  textDecoration: "none",
+                  fontSize: 15,
+                }}
+              >
+                Become a $50/Mo Sustainer
+              </a>
             </div>
           </div>
 
-          {/* Donation Card */}
-          <div style={{ background: "rgba(255,255,255,0.08)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 24, padding: 24 }}>
+          {/* Progress + Donate Card */}
+          <div id="donate" style={{ background: "rgba(255,255,255,0.08)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 24, padding: 24 }}>
             <div style={{ marginBottom: 24 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 12 }}>
                 <div>
@@ -138,7 +190,6 @@ export default function Home() {
               Donate directly to SASMN:
             </p>
 
-            {/* Venmo Button */}
             <a
               href="https://venmo.com/u/SASCrowWing"
               target="_blank"
@@ -164,7 +215,6 @@ export default function Home() {
               Donate with Venmo
             </a>
 
-            {/* Cash App Button */}
             <a
               href="https://cash.app/$SASCrowWing"
               target="_blank"
@@ -204,42 +254,368 @@ export default function Home() {
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Transparency */}
-        <div style={{ marginTop: 56, padding: 28, borderRadius: 24, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 16px" }}>About this campaign</h2>
-          <div style={{ fontSize: 15, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)" }}>
-            <p style={{ margin: "0 0 12px" }}>
-              This is an independent community fundraising effort supporting <strong style={{ color: "white" }}>Sexual Assault Services (SASMN)</strong>, a 501(c)(3) nonprofit in Brainerd, Minnesota (EIN 41-1643023).
+          {/* Comparison Card */}
+          <div>
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Not a duplicate service</h2>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640 }}>
+              Local donors often ask how Sexual Assault Services differs from Relationship Safety Alliance (formerly the Women's Center). Here's the clear distinction:
             </p>
-            <p style={{ margin: "0 0 12px" }}>
-              The goal of <strong style={{ color: "white" }}>$189,000</strong> reflects a significant funding shortfall. Donations made through the Venmo and Cash App buttons above go directly to SASMN.
+
+            <div style={{ overflowX: "auto", borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 560 }}>
+                <thead>
+                  <tr style={{ background: "rgba(168, 85, 247, 0.15)" }}>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600, color: "#c4b5fd" }}>Feature / Crisis Response</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600 }}>Relationship Safety Alliance</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600 }}>Sexual Assault Services (SASMN)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Core Focus", "Intimate partner & domestic abuse", "Sexual assault, rape, & child sexual abuse"],
+                    ["2:00 AM ER Response", "Focused on domestic abuse safety planning", "Only local agency staffing 24/7 SANE forensic exam accompaniment"],
+                    ["Who They Serve", "Individuals & families fleeing unsafe households", "Any survivor—including children, teens, or adults assaulted by acquaintances or strangers"],
+                    ["How They Work Together", "Cross-refers sexual violence survivors to SAS", "Cross-refers domestic abuse survivors needing shelter to RSA"],
+                  ].map((row, i) => (
+                    <tr key={row[0]} style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.03)" : "transparent", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                      <td style={{ padding: "14px 16px", fontWeight: 600, color: "#e9d5ff", verticalAlign: "top" }}>{row[0]}</td>
+                      <td style={{ padding: "14px 16px", color: "rgba(233, 213, 255, 0.75)", verticalAlign: "top" }}>{row[1]}</td>
+                      <td style={{ padding: "14px 16px", color: "rgba(233, 213, 255, 0.9)", verticalAlign: "top" }}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+              <button
+                onClick={() => copyText(SHARE_SOUNDBITE, setFactsCopied)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background: "rgba(168, 85, 247, 0.2)",
+                  border: "1px solid rgba(168, 85, 247, 0.35)",
+                  color: "#e9d5ff",
+                  fontWeight: 600,
+                  padding: "10px 16px",
+                  borderRadius: 10,
+                  fontSize: 13,
+                  cursor: "pointer",
+                }}
+              >
+                {factsCopied ? <><CheckIcon /> Copied!</> : <><CopyIcon /> Share the Facts</>}
+              </button>
+              <span style={{ fontSize: 12, color: "rgba(233, 213, 255, 0.45)" }}>
+                One-click copy for Facebook community groups
+              </span>
+            </div>
+          </div>
+
+          {/* Impact Tiers */}
+          <div id="sustain">
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>What your gift actually does</h2>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640 }}>
+              Every amount is tied to real local costs in Crow Wing and surrounding counties.
             </p>
-            <p style={{ margin: 0 }}>
-              <strong style={{ color: "white" }}>Important:</strong> This site is not operated by Sexual Assault Services. Official site:{" "}
-              <a href="https://www.sasmn.org" target="_blank" rel="noopener noreferrer" style={{ color: "#c4b5fd" }}>sasmn.org</a>
+
+            <div style={{ display: "grid", gap: 12 }}>
+              {[
+                {
+                  amount: "$50 / month",
+                  label: "189 for $189K Sustainer",
+                  desc: "Funds ongoing crisis line availability and survivor follow-up. If 189 locals join, that covers $113,400 of the gap.",
+                  highlight: true,
+                },
+                {
+                  amount: "$150",
+                  label: "Forensic Exam Support",
+                  desc: "Covers advocate accompaniment and transportation support for a survivor undergoing a 4-hour hospital forensic exam.",
+                },
+                {
+                  amount: "$500",
+                  label: "Court Advocacy",
+                  desc: "Supports criminal justice and court advocacy for a child or adult survivor navigating prosecution.",
+                },
+                {
+                  amount: "$2,500+",
+                  label: "Civic & Business Match Partner",
+                  desc: "Featured on a Community Safety Net Sponsors wall. Ideal for local Brainerd/Baxter businesses, Rotary/Lions clubs, and lake-home donors.",
+                },
+              ].map((tier) => (
+                <div
+                  key={tier.amount}
+                  style={{
+                    padding: "18px 20px",
+                    borderRadius: 16,
+                    background: tier.highlight ? "rgba(168, 85, 247, 0.12)" : "rgba(255,255,255,0.05)",
+                    border: tier.highlight ? "1px solid rgba(168, 85, 247, 0.3)" : "1px solid rgba(255,255,255,0.08)",
+                  }}
+                >
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "baseline", marginBottom: 6 }}>
+                    <span style={{ fontSize: 20, fontWeight: 700, color: "#c4b5fd" }}>{tier.amount}</span>
+                    <span style={{ fontSize: 14, fontWeight: 600 }}>{tier.label}</span>
+                  </div>
+                  <p style={{ margin: 0, fontSize: 14, color: "rgba(233, 213, 255, 0.7)", lineHeight: 1.55 }}>{tier.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <p style={{ fontSize: 13, color: "rgba(233, 213, 255, 0.5)", margin: "16px 0 0" }}>
+              Use Venmo or Cash App above and add a note with the tier if you'd like (e.g. "Sustainer" or "$150 exam support").
             </p>
           </div>
-        </div>
 
-        {/* Get Help */}
-        <div style={{ marginTop: 40, padding: 32, borderRadius: 24, background: "rgba(168, 85, 247, 0.12)", border: "1px solid rgba(168, 85, 247, 0.2)", textAlign: "center" }}>
-          <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 12px" }}>Need help right now?</h2>
-          <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 24px", maxWidth: 420, marginLeft: "auto", marginRight: "auto" }}>
-            Free, confidential support 24 hours a day. You do not have to report to receive services.
-          </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
-            <a href="tel:2188280494" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "white", color: "#4c1d95", fontWeight: 600, padding: "14px 28px", borderRadius: 12, textDecoration: "none", fontSize: 15 }}>
-              <PhoneIcon /> 218-828-0494
-            </a>
-            <a href="tel:18884580494" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(168, 85, 247, 0.25)", color: "white", fontWeight: 600, padding: "14px 28px", borderRadius: 12, textDecoration: "none", fontSize: 15, border: "1px solid rgba(168, 85, 247, 0.3)" }}>
-              <PhoneIcon /> 888-458-0494
-            </a>
+          {/* Action Toolkit */}
+          <div>
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Take action beyond donating</h2>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640 }}>
+              Three easy ways to multiply impact without spending money.
+            </p>
+
+            <div style={{ display: "grid", gap: 16 }}>
+              {/* Letter */}
+              <div style={{ padding: 20, borderRadius: 16, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 8px" }}>1. Submit a letter to the Brainerd Dispatch</h3>
+                <p style={{ fontSize: 14, color: "rgba(233, 213, 255, 0.65)", margin: "0 0 12px", lineHeight: 1.5 }}>
+                  Pre-written letter ready to personalize and send in two minutes.
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                  <button
+                    onClick={() => setShowLetter(!showLetter)}
+                    style={{
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                      color: "white",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {showLetter ? "Hide letter" : "Show letter template"}
+                  </button>
+                  <button
+                    onClick={() => copyText(LETTER_TEMPLATE, setLetterCopied)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      background: "rgba(168, 85, 247, 0.2)",
+                      border: "1px solid rgba(168, 85, 247, 0.35)",
+                      color: "#e9d5ff",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {letterCopied ? <><CheckIcon /> Copied!</> : <><CopyIcon /> Copy letter</>}
+                  </button>
+                  <a
+                    href="https://www.brainerddispatch.com/opinion/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                      color: "white",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      textDecoration: "none",
+                    }}
+                  >
+                    Open Dispatch opinion page →
+                  </a>
+                </div>
+                {showLetter && (
+                  <pre
+                    style={{
+                      marginTop: 14,
+                      padding: 16,
+                      borderRadius: 12,
+                      background: "rgba(0,0,0,0.35)",
+                      fontSize: 13,
+                      lineHeight: 1.55,
+                      whiteSpace: "pre-wrap",
+                      color: "rgba(233, 213, 255, 0.85)",
+                      overflowX: "auto",
+                    }}
+                  >
+                    {LETTER_TEMPLATE}
+                  </pre>
+                )}
+              </div>
+
+              {/* Commissioners */}
+              <div style={{ padding: 20, borderRadius: 16, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 8px" }}>2. Contact Crow Wing County Commissioners</h3>
+                <p style={{ fontSize: 14, color: "rgba(233, 213, 255, 0.65)", margin: "0 0 12px", lineHeight: 1.5 }}>
+                  Urge county leaders to consider emergency public safety bridge funding so local ERs and law enforcement don't lose 24/7 advocate backup.
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                  <button
+                    onClick={() => setShowEmail(!showEmail)}
+                    style={{
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                      color: "white",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {showEmail ? "Hide email" : "Show email template"}
+                  </button>
+                  <button
+                    onClick={() => copyText(COMMISSIONER_EMAIL, setEmailCopied)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      background: "rgba(168, 85, 247, 0.2)",
+                      border: "1px solid rgba(168, 85, 247, 0.35)",
+                      color: "#e9d5ff",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {emailCopied ? <><CheckIcon /> Copied!</> : <><CopyIcon /> Copy email</>}
+                  </button>
+                  <a
+                    href="https://www.crowwing.gov/167/County-Board"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                      color: "white",
+                      fontWeight: 600,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      fontSize: 13,
+                      textDecoration: "none",
+                    }}
+                  >
+                    County Board page →
+                  </a>
+                </div>
+                {showEmail && (
+                  <pre
+                    style={{
+                      marginTop: 14,
+                      padding: 16,
+                      borderRadius: 12,
+                      background: "rgba(0,0,0,0.35)",
+                      fontSize: 13,
+                      lineHeight: 1.55,
+                      whiteSpace: "pre-wrap",
+                      color: "rgba(233, 213, 255, 0.85)",
+                      overflowX: "auto",
+                    }}
+                  >
+                    {COMMISSIONER_EMAIL}
+                  </pre>
+                )}
+              </div>
+
+              {/* Business matching */}
+              <div style={{ padding: 20, borderRadius: 16, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 8px" }}>3. Host a business percentage night or matching pool</h3>
+                <p style={{ fontSize: 14, color: "rgba(233, 213, 255, 0.65)", margin: "0 0 12px", lineHeight: 1.5 }}>
+                  Local restaurants, salons, or businesses in Brainerd and Baxter can host a fundraiser night or contribute to a matching pool.
+                </p>
+                <a
+                  href="mailto:info@sasmn.org?subject=Business%20fundraiser%20or%20matching%20pool%20interest"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: "rgba(168, 85, 247, 0.2)",
+                    border: "1px solid rgba(168, 85, 247, 0.35)",
+                    color: "#e9d5ff",
+                    fontWeight: 600,
+                    padding: "10px 14px",
+                    borderRadius: 10,
+                    fontSize: 13,
+                    textDecoration: "none",
+                  }}
+                >
+                  Email SASMN about a business partnership →
+                </a>
+              </div>
+            </div>
           </div>
-          <p style={{ fontSize: 13, color: "rgba(233, 213, 255, 0.45)", margin: "20px 0 0" }}>
-            606 NW 5th Street, Suite B · Brainerd, MN 56401
-          </p>
+
+          {/* Services grid */}
+          <div>
+            <h2 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 16px" }}>What SASMN provides</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              {[
+                { title: "24/7 Crisis Line", desc: "Someone answers day or night" },
+                { title: "Advocacy", desc: "Medical & justice system support" },
+                { title: "Healing Support", desc: "Counseling & support groups" },
+                { title: "Prevention", desc: "Education for safer communities" },
+              ].map((item) => (
+                <div key={item.title} style={{ padding: "14px 16px", borderRadius: 16, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                  <p style={{ margin: "0 0 4px", fontWeight: 600, fontSize: 14 }}>{item.title}</p>
+                  <p style={{ margin: 0, fontSize: 12, color: "rgba(233, 213, 255, 0.55)" }}>{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Transparency */}
+          <div style={{ padding: 28, borderRadius: 24, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <h2 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 16px" }}>Transparency & direct giving</h2>
+            <div style={{ fontSize: 15, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)" }}>
+              <p style={{ margin: "0 0 12px" }}>
+                This is an independent community fundraising effort supporting <strong style={{ color: "white" }}>Sexual Assault Services (SASMN)</strong>, a 501(c)(3) nonprofit in Brainerd, Minnesota (EIN 41-1643023).
+              </p>
+              <p style={{ margin: "0 0 12px" }}>
+                The goal of <strong style={{ color: "white" }}>$189,000</strong> reflects a significant funding shortfall. Donations made through the Venmo and Cash App buttons go directly to SASMN.
+              </p>
+              <p style={{ margin: "0 0 12px" }}>
+                Local office: <strong style={{ color: "white" }}>606 NW 5th St, Suite B, Brainerd, MN 56401</strong>
+              </p>
+              <p style={{ margin: 0 }}>
+                <strong style={{ color: "white" }}>Important:</strong> This site is not operated by Sexual Assault Services. Official site:{" "}
+                <a href="https://www.sasmn.org" target="_blank" rel="noopener noreferrer" style={{ color: "#c4b5fd" }}>sasmn.org</a>
+              </p>
+            </div>
+          </div>
+
+          {/* Get Help */}
+          <div style={{ padding: 32, borderRadius: 24, background: "rgba(168, 85, 247, 0.12)", border: "1px solid rgba(168, 85, 247, 0.2)", textAlign: "center" }}>
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 12px" }}>Need help right now?</h2>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 24px", maxWidth: 420, marginLeft: "auto", marginRight: "auto" }}>
+              Free, confidential support 24 hours a day. You do not have to report to receive services.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
+              <a href="tel:2188280494" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "white", color: "#4c1d95", fontWeight: 600, padding: "14px 28px", borderRadius: 12, textDecoration: "none", fontSize: 15 }}>
+                <PhoneIcon /> 218-828-0494
+              </a>
+              <a href="tel:18884580494" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(168, 85, 247, 0.25)", color: "white", fontWeight: 600, padding: "14px 28px", borderRadius: 12, textDecoration: "none", fontSize: 15, border: "1px solid rgba(168, 85, 247, 0.3)" }}>
+                <PhoneIcon /> 888-458-0494
+              </a>
+            </div>
+            <p style={{ fontSize: 13, color: "rgba(233, 213, 255, 0.45)", margin: "20px 0 0" }}>
+              606 NW 5th Street, Suite B · Brainerd, MN 56401
+            </p>
+          </div>
         </div>
       </main>
 
