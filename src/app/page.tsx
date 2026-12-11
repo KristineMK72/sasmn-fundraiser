@@ -46,11 +46,11 @@ function CopyIcon() {
 }
 
 const SHARE_SOUNDBITE =
-  "Sexual Assault Services (SASMN) and Relationship Safety Alliance do different jobs. RSA focuses on domestic abuse & shelter. SASMN is the only local agency staffing 24/7 SANE forensic exam accompaniment and crisis response for sexual assault survivors—including children. Losing SAS leaves a real hole in our safety net. Help close the $189K gap.";
+  "Sexual Assault Services (SASMN) in Brainerd fills a specialized niche: free, confidential 24/7 crisis support and SANE forensic exam accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and surrounding communities. They are one of the few dedicated programs of this kind serving the Brainerd Lakes region. Help close the $189K funding gap so this lifeline stays open.";
 
-const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Brainerd faces a $189,000 funding shortfall after state reviewers assumed our area already had duplicate services. That assumption was wrong.\n\nRelationship Safety Alliance (formerly the Women's Center) focuses on domestic violence and shelter. Sexual Assault Services is the only local agency that staffs 24/7 Sexual Assault Nurse Examiner accompaniment and crisis response for survivors of rape and child sexual abuse—including people assaulted by acquaintances or strangers.\n\nThese are two different jobs. When SAS loses capacity, local ERs and law enforcement lose critical advocate backup. Survivors lose a confidential 24/7 lifeline.\n\nI urge our community—and county leaders—to help close this gap so Brainerd Lakes survivors continue to have free, confidential support.\n\n[Your Name]\n[City]`;
+const LETTER_TEMPLATE = `To the Editor:\n\nSexual Assault Services (SASMN) in Brainerd faces a $189,000 funding shortfall. This organization fills a specialized niche that is hard to replace: free, confidential 24/7 crisis support and accompaniment for survivors of sexual assault and child sexual abuse in Crow Wing County and the surrounding Brainerd Lakes area.\n\nThey are one of the few dedicated sexual assault programs serving this region of Minnesota. When capacity is lost, local emergency rooms, law enforcement, and survivors lose a critical, specialized resource.\n\nI urge our community—and county leaders—to help close this gap so Brainerd Lakes survivors continue to have free, confidential support.\n\n[Your Name]\n[City]`;
 
-const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap after state reviewers incorrectly treated their work as duplicative of domestic violence services.\n\nSASMN is the only local agency providing 24/7 Sexual Assault Nurse Examiner accompaniment and specialized crisis response for sexual assault survivors, including children. Relationship Safety Alliance focuses on intimate partner violence and shelter—important but distinct work.\n\nLosing SAS capacity leaves a gap for local emergency rooms, law enforcement, and survivors who need confidential, specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
+const COMMISSIONER_EMAIL = `Subject: Emergency bridge funding for Sexual Assault Services (SASMN)\n\nDear Commissioners,\n\nSexual Assault Services of Minnesota (SASMN) in Brainerd is facing a $189,000 funding gap.\n\nSASMN fills a specialized niche in our region: free, confidential 24/7 crisis intervention and Sexual Assault Nurse Examiner accompaniment for survivors of sexual assault and child sexual abuse. They serve Crow Wing County and surrounding communities and are one of the few dedicated programs of this kind in the Brainerd Lakes area.\n\nLosing capacity leaves a real gap for local emergency rooms, law enforcement, and survivors who need specialized support.\n\nI urge Crow Wing County to consider emergency public safety bridge funding so this critical service remains available.\n\nThank you for your leadership.\n\n[Your Name]\n[Contact info]`;
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
@@ -121,11 +121,11 @@ export default function Home() {
             </h1>
 
             <p style={{ fontSize: 17, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.85)", margin: "0 0 14px", maxWidth: 620 }}>
-              State reviewers cut nearly half of Sexual Assault Services' budget because they assumed our area already had duplicate services. They got it wrong.
+              Sexual Assault Services (SASMN) fills a specialized niche in our region: free, confidential 24/7 crisis support and forensic exam accompaniment for survivors of sexual assault and child sexual abuse.
             </p>
 
             <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 28px", maxWidth: 620 }}>
-              Domestic violence shelters and 24/7 rape crisis advocates do two completely different jobs—and losing one leaves a dangerous hole in our safety net.
+              They are one of the few dedicated programs of this kind serving Crow Wing County and the surrounding Brainerd Lakes communities. A $189,000 funding shortfall threatens the level of services survivors rely on.
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 8 }}>
@@ -255,37 +255,27 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Comparison Card */}
+          {/* Niche + Service Area Map */}
           <div>
-            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Not a duplicate service</h2>
-            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640 }}>
-              Local donors often ask how Sexual Assault Services differs from Relationship Safety Alliance (formerly the Women's Center). Here's the clear distinction:
+            <h2 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>A specialized niche for our region</h2>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.75)", margin: "0 0 12px", maxWidth: 640, lineHeight: 1.6 }}>
+              SASMN provides free, confidential 24/7 crisis intervention, advocacy, and Sexual Assault Nurse Examiner (SANE) accompaniment for survivors of sexual assault and child sexual abuse. They serve Crow Wing County and surrounding communities in the Brainerd Lakes area—and are one of the few dedicated programs of this kind in this part of Minnesota.
+            </p>
+            <p style={{ fontSize: 15, color: "rgba(233, 213, 255, 0.7)", margin: "0 0 20px", maxWidth: 640, lineHeight: 1.6 }}>
+              When capacity is reduced, local emergency rooms, law enforcement, and survivors lose a hard-to-replace specialized resource.
             </p>
 
-            <div style={{ overflowX: "auto", borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 560 }}>
-                <thead>
-                  <tr style={{ background: "rgba(168, 85, 247, 0.15)" }}>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600, color: "#c4b5fd" }}>Feature / Crisis Response</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600 }}>Relationship Safety Alliance</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontWeight: 600 }}>Sexual Assault Services (SASMN)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ["Core Focus", "Intimate partner & domestic abuse", "Sexual assault, rape, & child sexual abuse"],
-                    ["2:00 AM ER Response", "Focused on domestic abuse safety planning", "Only local agency staffing 24/7 SANE forensic exam accompaniment"],
-                    ["Who They Serve", "Individuals & families fleeing unsafe households", "Any survivor—including children, teens, or adults assaulted by acquaintances or strangers"],
-                    ["How They Work Together", "Cross-refers sexual violence survivors to SAS", "Cross-refers domestic abuse survivors needing shelter to RSA"],
-                  ].map((row, i) => (
-                    <tr key={row[0]} style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.03)" : "transparent", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                      <td style={{ padding: "14px 16px", fontWeight: 600, color: "#e9d5ff", verticalAlign: "top" }}>{row[0]}</td>
-                      <td style={{ padding: "14px 16px", color: "rgba(233, 213, 255, 0.75)", verticalAlign: "top" }}>{row[1]}</td>
-                      <td style={{ padding: "14px 16px", color: "rgba(233, 213, 255, 0.9)", verticalAlign: "top" }}>{row[2]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div style={{ borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(0,0,0,0.25)" }}>
+              <iframe
+                title="SASMN service area – Crow Wing County and surrounding Brainerd Lakes communities"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-94.55%2C46.15%2C-93.75%2C46.65&layer=mapnik&marker=46.358%2C-94.201"
+                style={{ width: "100%", height: 320, border: 0, display: "block" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div style={{ padding: "12px 16px", fontSize: 13, color: "rgba(233, 213, 255, 0.6)", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                Primary service area: Crow Wing County and surrounding Brainerd Lakes communities (marker: Brainerd office)
+              </div>
             </div>
 
             <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
@@ -308,7 +298,7 @@ export default function Home() {
                 {factsCopied ? <><CheckIcon /> Copied!</> : <><CopyIcon /> Share the Facts</>}
               </button>
               <span style={{ fontSize: 12, color: "rgba(233, 213, 255, 0.45)" }}>
-                One-click copy for Facebook community groups
+                One-click copy for community groups
               </span>
             </div>
           </div>
