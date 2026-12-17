@@ -81,9 +81,9 @@ export default function ServiceAreaMap() {
         scrollWheelZoom: false,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
+      // Pure OpenStreetMap tiles — free, no API key required
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
       }).addTo(map);
 
@@ -92,11 +92,13 @@ export default function ServiceAreaMap() {
         color: "#a855f7",
         fillColor: "#a855f7",
         fillOpacity: 0.18,
-        radius: 28000, // ~28 km radius covering Crow Wing + nearby lakes area
+        radius: 28000,
         weight: 2,
-      }).addTo(map).bindPopup(
-        `<strong style="color:#a855f7">SASMN Primary Service Area</strong><br/>Crow Wing County & Brainerd Lakes communities`
-      );
+      })
+        .addTo(map)
+        .bindPopup(
+          `<strong style="color:#a855f7">SASMN Primary Service Area</strong><br/>Crow Wing County & Brainerd Lakes communities`
+        );
 
       PROGRAMS.forEach((p) => {
         const icon = L.divIcon({
